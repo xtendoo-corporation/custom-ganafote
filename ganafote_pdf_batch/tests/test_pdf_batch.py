@@ -27,10 +27,10 @@ class TestPdfBatch(TransactionCase):
             )
 
         self.assertEqual(report_type, "pdf")
-        self.assertEqual([len(c) for c in calls], [50, 50, 20])
+        self.assertEqual([len(c) for c in calls], [20, 20, 20, 20, 20, 20])
         self.assertEqual(sum(calls, []), self.ids)
-        self.assertEqual(len(merge.call_args[0][0]), 3)
-        self.assertEqual(pdf, b"%PDF-chunk" * 3)
+        self.assertEqual(len(merge.call_args[0][0]), 6)
+        self.assertEqual(pdf, b"%PDF-chunk" * 6)
 
     def test_chunking_decision(self):
         with mock.patch.object(type(self.report), "_get_report") as get_report:

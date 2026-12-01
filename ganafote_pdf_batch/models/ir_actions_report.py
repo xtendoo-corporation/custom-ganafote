@@ -6,12 +6,12 @@ from odoo.tools.pdf import merge_pdf
 _logger = logging.getLogger(__name__)
 
 # Informes de factura que se imprimen en tandas. wkhtmltopdf falla (código -11)
-# cuando recibe demasiados documentos en una sola llamada (~200 en Gañafote).
+# cuando recibe demasiados documentos en una sola llamada (con 50 ya falla por memoria en Gañafote).
 CHUNKED_REPORTS = {
     "account.report_invoice_with_payments",
     "account.report_invoice",
 }
-CHUNK_SIZE = 50
+CHUNK_SIZE = 20
 
 
 class IrActionsReport(models.Model):
